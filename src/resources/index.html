@@ -1,39 +1,95 @@
 <!DOCTYPE html>
-<html><head><title>Yubi Bond Pricing & Elasticity Engine</title>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Yubi Bond Pricing &amp; Price Elasticity Terminal</title>
 <style>
-body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; max-width: 900px; margin: 40px auto; padding: 20px; }
-.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 20px; }
-.card { background: #1e293b; padding: 16px; border-radius: 8px; border: 1px solid #334155; }
-.val { font-size: 1.5rem; font-weight: bold; color: #38bdf8; margin-top: 4px; }
-.controls { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; background: #1e293b; padding: 16px; border-radius: 8px; }
-input, select { width: 100%%; padding: 6px; margin-top: 4px; background: #0f172a; color: white; border: 1px solid #475569; border-radius: 4px; }
-</style></head><body>
-<h2>Yubi High-Precision Bond Pricing & Price Elasticity Terminal</h2>
-<div class="controls">
-  <div><label>Coupon Rate (%%)</label><input id="coupon" type="number" step="0.1" value="7.5" onchange="calc^(^)"></div>
-  <div><label>Day Count</label><select id="dc" onchange="calc^(^)"><option>ACT_365F</option><option>ACT_360</option><option>THIRTY_360_ISDA</option><option>ACT_ACT_ISDA</option></select></div>
-  <div><label>Curve Shift (bps)</label><input id="shift" type="number" step="5" value="0" onchange="calc^(^)"></div>
-  <div><label>Elasticity Alpha</label><input id="alpha" type="number" step="0.1" value="1.8" onchange="calc^(^)"></div>
+  body { font-family: Arial, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 24px; }
+  .box { max-width: 960px; margin: 0 auto; background: #1e293b; padding: 20px; border-radius: 12px; }
+  .row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 20px; }
+  @media (max-width: 700px) { .row { grid-template-columns: 1fr; } }
+  .panel { background: #0f172a; padding: 14px; border-radius: 8px; }
+  label { display: block; font-size: 14px; margin-bottom: 6px; color: #93c5fd; }
+  input[type="range"], select { width: 100%%; padding: 6px; }
+  .out-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  @media (max-width: 700px) { .out-grid { grid-template-columns: repeat(2, 1fr); } }
+  .card { background: #0f172a; padding: 12px; border-radius: 8px; border: 1px solid #334155; }
+  .k { font-size: 12px; color: #94a3b8; }
+  .v { font-size: 18px; font-weight: bold; color: #34d399; margin-top: 4px; }
+  .h { font-size: 11px; color: #cbd5e1; margin-top: 4px; }
+  button { background: #38bdf8; color: #0f172a; border: none; padding: 8px 12px; border-radius: 6px; font-weight: bold; cursor: pointer; margin-right: 8px; margin-bottom: 8px; }
+</style>
+</head>
+<body>
+<div class="box">
+  <h2 style="margin-top:0">Bond Pricing &amp; Price Elasticity Interactive Lab</h2>
+  <div style="margin-bottom:14px">
+    <button onclick="setVals^(0.075, 0.0, 1.8, 'ACT_365F'^)">Normal (7.5%%)</button>
+    <button onclick="setVals^(0.075, 0.01, 1.8, 'ACT_365F'^)">Rates Up +1%%</button>
+    <button onclick="setVals^(0.075, -0.01, 1.8, 'ACT_365F'^)">Rates Down -1%%</button>
+    <button onclick="setVals^(0.110, 0.0, 2.5, 'ACT_360'^)">High Coupon 11%%</button>
+  </div>
+  <div class="row">
+    <div class="panel">
+      <label>Coupon Rate: <span id="cTxt">7.50%%</span></label>
+      <input id="coupon" type="range" min="0.02" max="0.15" step="0.005" value="0.075" />
+    </div>
+    <div class="panel">
+      <label>Interest Rate Shift: <span id="sTxt">0.00%%</span></label>
+      <input id="shift" type="range" min="-0.03" max="0.03" step="0.002" value="0.0" />
+    </div>
+    <div class="panel">
+      <label>Buyer Sensitivity (Alpha): <span id="aTxt">1.80</span></label>
+      <input id="alpha" type="range" min="0.2" max="4.0" step="0.2" value="1.8" />
+    </div>
+    <div class="panel">
+      <label>Day-Count Rule</label>
+      <select id="dc">
+        <option value="ACT_365F">ACT_365F</option>
+        <option value="ACT_360">ACT_360</option>
+        <option value="THIRTY_360_ISDA">THIRTY_360_ISDA</option>
+        <option value="ACT_ACT_ISDA">ACT_ACT_ISDA</option>
+      </select>
+    </div>
+  </div>
+  <div class="out-grid">
+    <div class="card"><div class="k">Clean Price</div><div class="v" id="clean">-</div><div class="h">Price without accrued interest</div></div>
+    <div class="card"><div class="k">Dirty Price</div><div class="v" id="dirty">-</div><div class="h">Total price paid today</div></div>
+    <div class="card"><div class="k">Accrued Interest</div><div class="v" id="accrued">-</div><div class="h">Interest earned since last payout</div></div>
+    <div class="card"><div class="k">Yield to Maturity</div><div class="v" id="ytm">-</div><div class="h">Yearly return if held to end</div></div>
+    <div class="card"><div class="k">Modified Duration</div><div class="v" id="modDur">-</div><div class="h">%% price move per 1%% rate change</div></div>
+    <div class="card"><div class="k">Convexity</div><div class="v" id="convexity">-</div><div class="h">Curve bend of price vs yield</div></div>
+    <div class="card"><div class="k">DV01</div><div class="v" id="dv01">-</div><div class="h">Rupee change per 0.01%% rate move</div></div>
+    <div class="card"><div class="k">Price Elasticity</div><div class="v" id="ped">-</div><div class="h">How strongly demand reacts</div></div>
+    <div class="card"><div class="k">Demand Shift</div><div class="v" id="demandShift">-</div><div class="h">Expected %% change in demand</div></div>
+    <div class="card"><div class="k">Buy Quote (Bid)</div><div class="v" id="bid">-</div><div class="h">Dealer buys from you at this price</div></div>
+    <div class="card"><div class="k">Sell Quote (Ask)</div><div class="v" id="ask">-</div><div class="h">Dealer sells to you at this price</div></div>
+    <div class="card"><div class="k">Status</div><div class="v" id="msg" style="font-size:13px;color:#38bdf8">Loading...</div><div class="h">Live backend connection</div></div>
+  </div>
 </div>
-<div class="grid" id="metrics"></div>
 <script>
-async function calc() {
-  const c = document.getElementById('coupon').value / 100;
-  const dc = document.getElementById('dc').value;
-  const s = document.getElementById('shift').value / 10000;
-  const a = document.getElementById('alpha').value;
-  const res = await fetch(`/api/price?coupon=${c}&dc=${dc}&shift=${s}&alpha=${a}`);
-  const d = await res.json();
-  document.getElementById('metrics').innerHTML = `
-    <div class="card">Clean Price<div class="val">${d.clean}</div></div>
-    <div class="card">Dirty Price<div class="val">${d.dirty}</div></div>
-    <div class="card">Accrued Interest<div class="val">${d.accrued}</div></div>
-    <div class="card">Yield to Maturity<div class="val">${(d.ytm*100).toFixed(4)}%%</div></div>
-    <div class="card">Modified Duration<div class="val">${d.modDur}</div></div>
-    <div class="card">Convexity / DV01<div class="val">${d.convexity} / ${d.dv01}</div></div>
-    <div class="card">Price Elasticity (Ed)<div class="val">${d.ped}</div></div>
-    <div class="card">Demand Shift<div class="val">${d.demandShift}%%</div></div>
-    <div class="card">MM Bid / Ask<div class="val">${d.bid} / ${d.ask}</div></div>`;
+const cEl = document.getElementById('coupon');
+const sEl = document.getElementById('shift');
+const aEl = document.getElementById('alpha');
+const dEl = document.getElementById('dc');
+function setVals(c, s, a, d) { cEl.value = c; sEl.value = s; aEl.value = a; dEl.value = d; runCalc(); }
+async function runCalc() {
+  document.getElementById('cTxt').textContent = (parseFloat(cEl.value) * 100).toFixed(2) + '%%';
+  document.getElementById('sTxt').textContent = (parseFloat(sEl.value) * 100).toFixed(2) + '%%';
+  document.getElementById('aTxt').textContent = parseFloat(aEl.value).toFixed(2);
+  document.getElementById('msg').textContent = 'Updating...';
+  const q = `?coupon=${cEl.value}
+  const r = await fetch('/api/price' + q);
+  const j = await r.json();
+  for (const k of ['clean','dirty','accrued','ytm','modDur','convexity','dv01','ped','demandShift','bid','ask']) {
+    document.getElementById(k).textContent = Number(j[k]).toFixed(4);
+  }
+  document.getElementById('msg').textContent = 'Updated';
 }
-calc();
-</script></body></html>
+[cEl, sEl, aEl, dEl].forEach(x => x.addEventListener('input', runCalc));
+dEl.addEventListener('change', runCalc);
+runCalc();
+</script>
+</body>
+</html>
