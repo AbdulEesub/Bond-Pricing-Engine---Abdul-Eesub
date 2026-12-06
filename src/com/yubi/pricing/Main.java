@@ -1,4 +1,4 @@
-﻿package com.yubi.pricing;
+package com.yubi.pricing;
 
 import com.sun.net.httpserver.HttpServer;
 import com.yubi.pricing.engine.BondPricingEngine;
@@ -133,8 +133,8 @@ public class Main {
                     os.write(bytes);
                 }
             } catch (Exception ex) {
-                String errJson = "{\"error\":\"" + ex.getMessage().replace("\"", "'") + "\"}";
-                byte[] errBytes = errJson.getBytes(StandardCharsets.UTF_8);
+                String msg = ex.getMessage() == null ? "Bad request" : ex.getMessage().replace("\"", "'");
+                byte[] errBytes = ("{\"error\":\"" + msg + "\"}").getBytes(StandardCharsets.UTF_8);
                 exchange.getResponseHeaders().set("Content-Type", "application/json; charset=UTF-8");
                 exchange.sendResponseHeaders(400, errBytes.length);
                 try (OutputStream os = exchange.getResponseBody()) {
