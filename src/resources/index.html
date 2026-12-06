@@ -8,24 +8,23 @@
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      padding: 24px;
+      padding: 20px;
       font-family: "Segoe UI", Arial, sans-serif;
       background: #06101f;
       color: #f8fafc;
     }
-    .lab-shell {
+    .lab-wrap {
       max-width: 1120px;
       margin: 0 auto;
-      background: #0b192d;
-      border: 1px solid #1e3554;
-      border-radius: 14px;
-      padding: 24px;
+      background: #0a1729;
+      border: 1px solid #1b314e;
+      border-radius: 12px;
+      padding: 22px;
     }
-    .title {
-      margin: 0 0 16px 0;
-      font-size: 28px;
+    h1 {
+      margin: 0 0 14px 0;
+      font-size: 26px;
       font-weight: 700;
-      letter-spacing: -0.01em;
       color: #f8fafc;
     }
     .toolbar {
@@ -33,85 +32,76 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 10px;
-      padding-bottom: 18px;
-      margin-bottom: 20px;
-      border-bottom: 1px solid #1b304d;
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid #172b45;
     }
-    .toolbar-label {
-      color: #94a3b8;
-      font-size: 15px;
+    .toolbar-title {
+      color: #8fa3bd;
+      font-size: 14px;
       margin-right: 4px;
     }
-    .pill-btn {
-      background: #10243e;
+    .preset-btn {
+      background: #0e2038;
       color: #e2e8f0;
-      border: 1px solid #294970;
+      border: 1px solid #244066;
       border-radius: 999px;
-      padding: 7px 14px;
+      padding: 6px 14px;
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
     }
-    .pill-btn:hover, .pill-btn.active {
-      background: #17355c;
+    .preset-btn:hover {
       border-color: #38bdf8;
-      color: #ffffff;
+      background: #142d4f;
     }
-    .main-grid {
+    .grid-layout {
       display: grid;
-      grid-template-columns: 270px 1fr;
-      gap: 18px;
+      grid-template-columns: 230px 1fr;
+      gap: 16px;
       align-items: stretch;
     }
     @media (max-width: 860px) {
-      .main-grid { grid-template-columns: 1fr; }
+      .grid-layout { grid-template-columns: 1fr; }
     }
-    .input-box {
-      background: #091526;
-      border: 1px solid #1e3554;
-      border-radius: 12px;
-      padding: 16px;
+    .left-panel {
+      background: #081322;
+      border: 1px solid #1b314e;
+      border-radius: 10px;
+      padding: 14px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
     }
-    .field label {
-      display: flex;
-      justify-content: space-between;
+    .input-group label {
+      display: block;
       font-size: 13px;
       color: #cbd5e1;
       margin-bottom: 6px;
     }
-    .field input[type="number"],
-    .field select {
+    .input-group input,
+    .input-group select {
       width: 100%;
-      background: #0d1d33;
+      background: #0b192d;
       color: #f8fafc;
-      border: 1px solid #2b4c76;
-      border-radius: 8px;
-      padding: 9px 10px;
+      border: 1px solid #28466e;
+      border-radius: 7px;
+      padding: 8px 10px;
       font-size: 14px;
     }
-    .field input[type="range"] {
-      width: 100%;
-      margin-top: 6px;
-      accent-color: #38bdf8;
-      cursor: pointer;
-    }
-    .calc-btn {
+    .run-btn {
       width: 100%;
       background: #22c55e;
       color: #052e16;
       border: none;
-      border-radius: 9px;
-      padding: 11px 14px;
+      border-radius: 8px;
+      padding: 10px 12px;
       font-size: 14px;
       font-weight: 700;
       cursor: pointer;
-      margin-top: 4px;
     }
-    .calc-btn:hover {
+    .run-btn:hover {
       background: #4ade80;
     }
     .cards-grid {
@@ -119,41 +109,34 @@
       grid-template-columns: repeat(4, 1fr);
       gap: 14px;
     }
-    @media (max-width: 980px) {
+    @media (max-width: 960px) {
       .cards-grid { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 520px) {
       .cards-grid { grid-template-columns: 1fr; }
     }
-    .stat-card {
-      background: #091526;
-      border: 1px solid #1e3554;
-      border-radius: 12px;
-      padding: 16px 14px;
+    .card {
+      background: #081322;
+      border: 1px solid #1b314e;
+      border-radius: 10px;
+      padding: 14px 10px;
       text-align: center;
       display: flex;
       flex-direction: column;
       justify-content: center;
       min-height: 112px;
     }
-    .stat-title {
+    .card-label {
       font-size: 14px;
       color: #e2e8f0;
       margin-bottom: 10px;
-      font-weight: 500;
     }
-    .stat-val {
+    .card-value {
       font-size: 26px;
       font-weight: 700;
       color: #4ade80;
-      line-height: 1.15;
     }
-    .status-sub {
-      font-size: 12px;
-      color: #94a3b8;
-      margin-top: 4px;
-    }
-    .dot-ok {
+    .status-dot {
       display: inline-block;
       width: 10px;
       height: 10px;
@@ -161,43 +144,45 @@
       background: #22c55e;
       margin-right: 6px;
     }
+    .status-sub {
+      font-size: 11px;
+      color: #94a3b8;
+      margin-top: 4px;
+    }
   </style>
 </head>
 <body>
-  <div class="lab-shell">
-    <h1 class="title">Bond Pricing &amp; Price Elasticity Interactive Lab</h1>
+  <div class="lab-wrap">
+    <h1>Bond Pricing &amp; Price Elasticity Interactive Lab</h1>
 
     <div class="toolbar">
-      <span class="toolbar-label">Toolbar:</span>
-      <button type="button" class="pill-btn" onclick="applyPreset(7.5, 0.0, 1.8, 'ACT_365F')">Preset: Normal (7.5%)</button>
-      <button type="button" class="pill-btn" onclick="applyPreset(7.5, 1.0, 1.8, 'ACT_365F')">Rates Up +1%</button>
-      <button type="button" class="pill-btn" onclick="applyPreset(7.5, -1.0, 1.8, 'ACT_365F')">Rates Down -1%</button>
-      <button type="button" class="pill-btn" onclick="applyPreset(11.0, 0.0, 2.5, 'ACT_360')">High Coupon 11%</button>
+      <span class="toolbar-title">Toolbar:</span>
+      <button type="button" class="preset-btn" onclick="setPreset(7.5, 0.0, 1.8, 'ACT_365F')">Preset: Normal (7.5%)</button>
+      <button type="button" class="preset-btn" onclick="setPreset(7.5, 1.0, 1.8, 'ACT_365F')">Rates Up +1%</button>
+      <button type="button" class="preset-btn" onclick="setPreset(7.5, -1.0, 1.8, 'ACT_365F')">Rates Down -1%</button>
+      <button type="button" class="preset-btn" onclick="setPreset(11.0, 0.0, 2.5, 'ACT_360')">High Coupon 11%</button>
     </div>
 
-    <div class="main-grid">
-      <div class="input-box">
-        <div class="field">
-          <label for="couponPct"><span>Coupon Rate (%)</span><span id="cHint">7.50%</span></label>
-          <input id="couponPct" type="number" step="0.05" min="0" max="30" value="7.5" />
-          <input id="couponSlider" type="range" step="0.05" min="0" max="20" value="7.5" />
+    <div class="grid-layout">
+      <div class="left-panel">
+        <div class="input-group">
+          <label for="couponInput">Coupon Rate (%)</label>
+          <input id="couponInput" type="number" step="0.05" value="7.5" />
         </div>
 
-        <div class="field">
-          <label for="shiftPct"><span>Interest Rate Shift (%)</span><span id="sHint">0.00%</span></label>
-          <input id="shiftPct" type="number" step="0.05" min="-10" max="10" value="0.0" />
-          <input id="shiftSlider" type="range" step="0.05" min="-5" max="5" value="0.0" />
+        <div class="input-group">
+          <label for="shiftInput">Interest Rate Shift (%)</label>
+          <input id="shiftInput" type="number" step="0.05" value="0.0" />
         </div>
 
-        <div class="field">
-          <label for="alphaVal"><span>Buyer Sensitivity (Alpha)</span><span id="aHint">1.80</span></label>
-          <input id="alphaVal" type="number" step="0.05" min="0.05" max="10" value="1.8" />
-          <input id="alphaSlider" type="range" step="0.05" min="0.1" max="5" value="1.8" />
+        <div class="input-group">
+          <label for="alphaInput">Buyer Sensitivity (Alpha)</label>
+          <input id="alphaInput" type="number" step="0.05" value="1.8" />
         </div>
 
-        <div class="field">
-          <label for="dc"><span>Day-Count Rule</span></label>
-          <select id="dc">
+        <div class="input-group">
+          <label for="dcInput">Day-Count Rule</label>
+          <select id="dcInput">
             <option value="ACT_365F" selected>ACT_365F</option>
             <option value="ACT_360">ACT_360</option>
             <option value="THIRTY_360_ISDA">THIRTY_360_ISDA</option>
@@ -205,140 +190,87 @@
           </select>
         </div>
 
-        <button type="button" class="calc-btn" id="calcBtn" onclick="calculateNow()">Calculate / Update Values</button>
+        <button type="button" class="run-btn" onclick="updateValues()">Calculate</button>
       </div>
 
       <div class="cards-grid">
-        <div class="stat-card">
-          <div class="stat-title">Clean Price</div>
-          <div class="stat-val" id="clean">-</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-title">Dirty Price</div>
-          <div class="stat-val" id="dirty">-</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-title">Accrued Interest</div>
-          <div class="stat-val" id="accrued">-</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-title">Yield to Maturity</div>
-          <div class="stat-val" id="ytm">-</div>
-        </div>
+        <div class="card"><div class="card-label">Clean Price</div><div class="card-value" id="clean">-</div></div>
+        <div class="card"><div class="card-label">Dirty Price</div><div class="card-value" id="dirty">-</div></div>
+        <div class="card"><div class="card-label">Accrued Interest</div><div class="card-value" id="accrued">-</div></div>
+        <div class="card"><div class="card-label">Yield to Maturity</div><div class="card-value" id="ytm">-</div></div>
 
-        <div class="stat-card">
-          <div class="stat-title">Modified Duration</div>
-          <div class="stat-val" id="modDur">-</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-title">Convexity</div>
-          <div class="stat-val" id="convexity">-</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-title">DV01</div>
-          <div class="stat-val" id="dv01">-</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-title">Price Elasticity</div>
-          <div class="stat-val" id="ped">-</div>
-        </div>
+        <div class="card"><div class="card-label">Modified Duration</div><div class="card-value" id="modDur">-</div></div>
+        <div class="card"><div class="card-label">Convexity</div><div class="card-value" id="convexity">-</div></div>
+        <div class="card"><div class="card-label">DV01</div><div class="card-value" id="dv01">-</div></div>
+        <div class="card"><div class="card-label">Price Elasticity</div><div class="card-value" id="ped">-</div></div>
 
-        <div class="stat-card">
-          <div class="stat-title">Demand Shift</div>
-          <div class="stat-val" id="demandShift">-</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-title">Buy Quote (Bid)</div>
-          <div class="stat-val" id="bid">-</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-title">Sell Quote (Ask)</div>
-          <div class="stat-val" id="ask">-</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-title">Status: <span id="statusInline" style="color:#4ade80">Ready</span></div>
-          <div class="stat-val" id="statusMain" style="font-size:22px;"><span class="dot-ok"></span>Ready</div>
-          <div class="status-sub" id="statusDetail">Enter values &amp; click Calculate</div>
+        <div class="card"><div class="card-label">Demand Shift</div><div class="card-value" id="demandShift">-</div></div>
+        <div class="card"><div class="card-label">Buy Quote (Bid)</div><div class="card-value" id="bid">-</div></div>
+        <div class="card"><div class="card-label">Sell Quote (Ask)</div><div class="card-value" id="ask">-</div></div>
+        <div class="card">
+          <div class="card-label">Status: <span id="stTop" style="color:#4ade80">Ready</span></div>
+          <div class="card-value" id="stMain" style="font-size:22px;"><span class="status-dot"></span><span id="stText">Ready</span></div>
+          <div class="status-sub" id="stSub">Click Calculate</div>
         </div>
       </div>
     </div>
   </div>
 
   <script>
-    const cNum = document.getElementById('couponPct');
-    const cSld = document.getElementById('couponSlider');
-    const sNum = document.getElementById('shiftPct');
-    const sSld = document.getElementById('shiftSlider');
-    const aNum = document.getElementById('alphaVal');
-    const aSld = document.getElementById('alphaSlider');
-    const dcEl = document.getElementById('dc');
-
-    function syncHints() {
-      document.getElementById('cHint').textContent = (parseFloat(cNum.value || 0)).toFixed(2) + '%';
-      document.getElementById('sHint').textContent = (parseFloat(sNum.value || 0)).toFixed(2) + '%';
-      document.getElementById('aHint').textContent = (parseFloat(aNum.value || 0)).toFixed(2);
+    function setPreset(c, s, a, dc) {
+      document.getElementById('couponInput').value = c;
+      document.getElementById('shiftInput').value = s;
+      document.getElementById('alphaInput').value = a;
+      document.getElementById('dcInput').value = dc;
+      updateValues();
     }
 
-    cNum.addEventListener('input', () => { cSld.value = cNum.value; syncHints(); });
-    cSld.addEventListener('input', () => { cNum.value = cSld.value; syncHints(); });
-    sNum.addEventListener('input', () => { sSld.value = sNum.value; syncHints(); });
-    sSld.addEventListener('input', () => { sNum.value = sSld.value; syncHints(); });
-    aNum.addEventListener('input', () => { aSld.value = aNum.value; syncHints(); });
-    aSld.addEventListener('input', () => { aNum.value = aSld.value; syncHints(); });
-
-    function setStatus(label, detail) {
-      document.getElementById('statusInline').textContent = label;
-      document.getElementById('statusMain').innerHTML = '<span class="dot-ok"></span>' + label;
-      document.getElementById('statusDetail').textContent = detail;
+    function showStatus(mainText, subText) {
+      document.getElementById('stTop').textContent = mainText;
+      document.getElementById('stText').textContent = mainText;
+      document.getElementById('stSub').textContent = subText;
     }
 
-    function applyPreset(cPct, sPct, alpha, dc) {
-      cNum.value = cPct; cSld.value = cPct;
-      sNum.value = sPct; sSld.value = sPct;
-      aNum.value = alpha; aSld.value = alpha;
-      dcEl.value = dc;
-      syncHints();
-      calculateNow();
-    }
+    async function updateValues() {
+      const cVal = parseFloat(document.getElementById('couponInput').value);
+      const sVal = parseFloat(document.getElementById('shiftInput').value);
+      const aVal = parseFloat(document.getElementById('alphaInput').value);
+      const dcVal = document.getElementById('dcInput').value;
 
-    async function calculateNow() {
-      syncHints();
-      const couponDecimal = (parseFloat(cNum.value || 0) / 100).toString();
-      const shiftDecimal = (parseFloat(sNum.value || 0) / 100).toString();
-      const alpha = (parseFloat(aNum.value || 0)).toString();
-      const dc = dcEl.value;
+      const cDec = (isNaN(cVal) ? 0.075 : cVal / 100);
+      const sDec = (isNaN(sVal) ? 0.0 : sVal / 100);
+      const aNum = (isNaN(aVal) ? 1.8 : aVal);
 
-      setStatus('Updating...', 'Fetching from /api/price');
+      showStatus('Updating...', 'Contacting engine');
 
       try {
-        const qs = '?coupon=' + encodeURIComponent(couponDecimal) +
-                   '&shift=' + encodeURIComponent(shiftDecimal) +
-                   '&alpha=' + encodeURIComponent(alpha) +
-                   '&dc=' + encodeURIComponent(dc);
-        const res = await fetch('/api/price' + qs);
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        const j = await res.json();
+        const url = '/api/price?coupon=' + encodeURIComponent(cDec) +
+                    '&shift=' + encodeURIComponent(sDec) +
+                    '&alpha=' + encodeURIComponent(aNum) +
+                    '&dc=' + encodeURIComponent(dcVal);
+        const resp = await fetch(url);
+        if (!resp.ok) throw new Error('HTTP ' + resp.status);
+        const data = await resp.json();
 
-        document.getElementById('clean').textContent = Number(j.clean).toFixed(2);
-        document.getElementById('dirty').textContent = Number(j.dirty).toFixed(2);
-        document.getElementById('accrued').textContent = Number(j.accrued).toFixed(2);
-        document.getElementById('ytm').textContent = (Number(j.ytm) * 100).toFixed(2) + '%';
-        document.getElementById('modDur').textContent = Number(j.modDur).toFixed(2);
-        document.getElementById('convexity').textContent = Number(j.convexity).toFixed(2);
-        document.getElementById('dv01').textContent = Number(j.dv01).toFixed(3);
-        document.getElementById('ped').textContent = Number(j.ped).toFixed(2);
-        document.getElementById('demandShift').textContent = Number(j.demandShift).toFixed(2) + '%';
-        document.getElementById('bid').textContent = Number(j.bid).toFixed(2);
-        document.getElementById('ask').textContent = Number(j.ask).toFixed(2);
+        document.getElementById('clean').textContent = Number(data.clean).toFixed(2);
+        document.getElementById('dirty').textContent = Number(data.dirty).toFixed(2);
+        document.getElementById('accrued').textContent = Number(data.accrued).toFixed(2);
+        document.getElementById('ytm').textContent = (Number(data.ytm) * 100).toFixed(2) + '%';
+        document.getElementById('modDur').textContent = Number(data.modDur).toFixed(2);
+        document.getElementById('convexity').textContent = Number(data.convexity).toFixed(2);
+        document.getElementById('dv01').textContent = Number(data.dv01).toFixed(3);
+        document.getElementById('ped').textContent = Number(data.ped).toFixed(2);
+        document.getElementById('demandShift').textContent = Number(data.demandShift).toFixed(2) + '%';
+        document.getElementById('bid').textContent = Number(data.bid).toFixed(2);
+        document.getElementById('ask').textContent = Number(data.ask).toFixed(2);
 
-        setStatus('Updated', new Date().toLocaleTimeString());
-      } catch (err) {
-        setStatus('Error', err.message);
+        showStatus('Updated', new Date().toLocaleTimeString());
+      } catch (e) {
+        showStatus('Error', e.message);
       }
     }
 
-    syncHints();
-    calculateNow();
+    updateValues();
   </script>
 </body>
 </html>
