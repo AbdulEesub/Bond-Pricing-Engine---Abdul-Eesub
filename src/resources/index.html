@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html><head><title>Yubi Bond Pricing & Elasticity Engine</title>
+<style>
+body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; max-width: 900px; margin: 40px auto; padding: 20px; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 20px; }
+.card { background: #1e293b; padding: 16px; border-radius: 8px; border: 1px solid #334155; }
+.val { font-size: 1.5rem; font-weight: bold; color: #38bdf8; margin-top: 4px; }
+.controls { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; background: #1e293b; padding: 16px; border-radius: 8px; }
+input, select { width: 100%%; padding: 6px; margin-top: 4px; background: #0f172a; color: white; border: 1px solid #475569; border-radius: 4px; }
+</style></head><body>
+<h2>Yubi High-Precision Bond Pricing & Price Elasticity Terminal</h2>
+<div class="controls">
+  <div><label>Coupon Rate (%%)</label><input id="coupon" type="number" step="0.1" value="7.5" onchange="calc^(^)"></div>
+  <div><label>Day Count</label><select id="dc" onchange="calc^(^)"><option>ACT_365F</option><option>ACT_360</option><option>THIRTY_360_ISDA</option><option>ACT_ACT_ISDA</option></select></div>
+  <div><label>Curve Shift (bps)</label><input id="shift" type="number" step="5" value="0" onchange="calc^(^)"></div>
+  <div><label>Elasticity Alpha</label><input id="alpha" type="number" step="0.1" value="1.8" onchange="calc^(^)"></div>
+</div>
+<div class="grid" id="metrics"></div>
+<script>
+async function calc() {
+  const c = document.getElementById('coupon').value / 100;
+  const dc = document.getElementById('dc').value;
+  const s = document.getElementById('shift').value / 10000;
+  const a = document.getElementById('alpha').value;
+  const res = await fetch(`/api/price?coupon=${c}&dc=${dc}&shift=${s}&alpha=${a}`);
+  const d = await res.json();
+  document.getElementById('metrics').innerHTML = `
+    <div class="card">Clean Price<div class="val">${d.clean}</div></div>
+    <div class="card">Dirty Price<div class="val">${d.dirty}</div></div>
+    <div class="card">Accrued Interest<div class="val">${d.accrued}</div></div>
+    <div class="card">Yield to Maturity<div class="val">${(d.ytm*100).toFixed(4)}%%</div></div>
+    <div class="card">Modified Duration<div class="val">${d.modDur}</div></div>
+    <div class="card">Convexity / DV01<div class="val">${d.convexity} / ${d.dv01}</div></div>
+    <div class="card">Price Elasticity (Ed)<div class="val">${d.ped}</div></div>
+    <div class="card">Demand Shift<div class="val">${d.demandShift}%%</div></div>
+    <div class="card">MM Bid / Ask<div class="val">${d.bid} / ${d.ask}</div></div>`;
+}
+calc();
+</script></body></html>
