@@ -247,8 +247,9 @@
         const url = '/api/price?coupon=' + encodeURIComponent(cDec) +
                     '&shift=' + encodeURIComponent(sDec) +
                     '&alpha=' + encodeURIComponent(aNum) +
-                    '&dc=' + encodeURIComponent(dcVal);
-        const resp = await fetch(url);
+                    '&dc=' + encodeURIComponent(dcVal) +
+                    '&_t=' + Date.now();
+        const resp = await fetch(url, { cache: 'no-store' });
         if (!resp.ok) throw new Error('HTTP ' + resp.status);
         const data = await resp.json();
 
