@@ -146,16 +146,18 @@ public class Main {
         System.out.println("Interactive Terminal live on port " + port);
     }
 
-    private static byte[] loadHtmlBytes() throws Exception {
-        Path p1 = Path.of("src/resources/index.html");
-        if (Files.exists(p1)) {
-            return Files.readAllBytes(p1);
-        }
-        try (InputStream is = Main.class.getResourceAsStream("/index.html")) {
-            if (is != null) {
-                return is.readAllBytes();
+    private static byte[] loadHtmlBytes() {
+        try {
+            Path p1 = Path.of("src/resources/index.html");
+            if (Files.exists(p1)) {
+                return Files.readAllBytes(p1);
             }
-        }
+            try (InputStream is = Main.class.getResourceAsStream("/index.html")) {
+                if (is != null) {
+                    return is.readAllBytes();
+                }
+            }
+        } catch (Exception ignored) {}
         return "<html><body>Bond Pricing Lab</body></html>".getBytes(StandardCharsets.UTF_8);
     }
 
